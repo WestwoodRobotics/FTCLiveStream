@@ -1,8 +1,9 @@
 #!/bin/bash
 # Runs setup.sh on a camera Pi from this computer, reboots it, and waits for its stream.
 # Run it while the Pi still has internet, since setup.sh installs packages first.
-# Usage: ./push-setup.sh [user@]<current-address> <hostname> <static-ip/prefix>
+# Usage: ./push-setup.sh [user@]<current-address> <hostname> <static-ip/prefix>[,<more>]
 #   ./push-setup.sh pvp@live0.local live0 10.0.100.20/24
+#   ./push-setup.sh pvp@live1.local live1 10.0.100.21/24,192.168.8.33/24   (also keeps a router address)
 #   ./push-setup.sh pvp@10.0.100.20 live0 10.0.100.20/24    (rerun after it has its fixed address)
 # The user is the one created when flashing the card; it defaults to pi.
 set -euo pipefail
@@ -20,7 +21,9 @@ fi
 ADDR=${TARGET#*@}
 NAME=$2
 STATIC_IP=$3
-NEW_ADDR=${STATIC_IP%/*}
+# The first address is the one checked after the reboot
+FIRST_IP=${STATIC_IP%%,*}
+NEW_ADDR=${FIRST_IP%/*}
 HERE=$(cd "$(dirname "$0")" && pwd)
 SOCKET=$(mktemp -u "${TMPDIR:-/tmp}/ftc-cam-ssh.XXXXXX")
 

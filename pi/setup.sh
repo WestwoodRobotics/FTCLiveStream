@@ -2,6 +2,7 @@
 # Usage: sudo ./setup.sh <hostname> [static-ip/prefix] [gateway]
 #   sudo ./setup.sh ftc-cam1
 #   sudo ./setup.sh ftc-cam1 10.0.100.21/24 10.0.100.1
+#   sudo ./setup.sh live1 10.0.100.21/24,192.168.8.33/24   (several addresses, comma-separated)
 set -euo pipefail
 
 if [[ $EUID -ne 0 || $# -lt 1 ]]; then
@@ -36,7 +37,7 @@ if [[ -n $STATIC_IP ]] && compgen -G '/etc/netplan/*.yaml' >/dev/null; then
 	mv /etc/netplan/*.yaml "$BACKUP/"
 	{
 		printf 'network:\n  version: 2\n  renderer: NetworkManager\n  ethernets:\n    eth0:\n'
-		printf '      dhcp4: false\n      dhcp6: false\n      addresses: [%s]\n' "$STATIC_IP"
+		printf '      dhcp4: false\n      dhcp6: false\n      addresses: [%s]\n' "${STATIC_IP//,/, }"
 		if [[ -n $GATEWAY ]]; then
 			printf '      routes:\n        - to: default\n          via: %s\n' "$GATEWAY"
 		fi
