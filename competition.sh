@@ -48,7 +48,7 @@ trap stop_pages INT TERM
 
 echo "Starting pages (logs in $LOGS)"
 start_page cam 23456
-start_page overlays 5173 --port 5173 --strictPort
+start_page overlays 5173 --port 5173 --strictPort --host
 start_page switcher 17113
 
 for _ in $(seq 1 40); do
