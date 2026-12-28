@@ -14,7 +14,7 @@
 			Auto
 		{:else if matchState === MatchState.TRANSITION}
 			Wait
-		{:else if [MatchState.TELEOP, MatchState.ENDGAME].includes(matchState)}
+		{:else if [MatchState.TELEOP, MatchState.FLOWERS, MatchState.ENDGAME].includes(matchState)}
 			Teleop
 		{:else if matchState === MatchState.FINISHED}
 			Review

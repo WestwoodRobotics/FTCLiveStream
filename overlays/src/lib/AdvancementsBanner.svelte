@@ -82,7 +82,7 @@
 		.team {
 			position: absolute;
 			left: 48px;
-			width: 1696px;
+			width: 1582px;
 			height: 192px;
 			display: flex;
 			align-items: center;
@@ -112,7 +112,7 @@
 				gap: 24px;
 
 				.name-container {
-					max-width: 1088px;
+					max-width: 974px;
 				}
 
 				.name {

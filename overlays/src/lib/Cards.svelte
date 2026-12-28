@@ -32,13 +32,13 @@
 <!-- svelte-ignore a11y_missing_attribute -->
 <div id="cards-element">
 	<div class="cards-group">
-		<img src={cardProvisioning(blueTeams?.[0])} />
-		<img src={cardProvisioning(blueTeams?.[1])} />
+		<img src={cardProvisioning(redTeams?.[0])} />
+		<img src={cardProvisioning(redTeams?.[1])} />
 	</div>
 
 	<div class="cards-group">
-		<img src={cardProvisioning(redTeams?.[0])} />
-		<img src={cardProvisioning(redTeams?.[1])} />
+		<img src={cardProvisioning(blueTeams?.[0])} />
+		<img src={cardProvisioning(blueTeams?.[1])} />
 	</div>
 </div>
 

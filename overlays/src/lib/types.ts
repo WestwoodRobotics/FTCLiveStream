@@ -72,56 +72,8 @@ export function createScoresFromMessage(message: any): Scores {
         index: message.index,
         ts: message.ts,
         matchName: message?.params?.matchName || '???',
-        blue: {
-            auto: {
-                classified: message?.params?.blueScores?.autoClassifiedArtifacts || 0,
-                overflow: message?.params?.blueScores?.autoOverflowArtifacts || 0,
-                motifs: (message?.params?.blueScores?.autoPatternPoints || 0) / 2,
-                robot1Leave: message?.params?.blueScores?.robot1Auto || false,
-                robot2Leave: message?.params?.blueScores?.robot2Auto || false,
-            },
-            teleop: {
-                classified: message?.params?.blueScores?.teleopClassifiedArtifacts || 0,
-                overflow: message?.params?.blueScores?.teleopOverflowArtifacts || 0,
-                depot: message?.params?.blueScores?.teleopDepotArtifacts || 0,
-                motifs: (message?.params?.blueScores?.teleopPatternPoints || 0) / 2,
-                robot1Base: parseBaseFromString(message?.params?.blueScores?.robot1Teleop || ''),
-                robot2Base: parseBaseFromString(message?.params?.blueScores?.robot2Teleop || ''),
-            },
-            minorFouls: message?.params?.blueScores?.minorFouls || 0,
-            majorFouls: message?.params?.blueScores?.majorFouls || 0,
-            foulPointsCommitted: message?.params?.blueScores?.foulPointsCommitted || 0,
-            preFoulTotal: message?.params?.blueScores?.preFoulTotal || 0,
-            movementRP: message?.params?.blueScores?.movementRP || false,
-            goalRP: message?.params?.blueScores?.goalRP || false,
-            patternRP: message?.params?.blueScores?.patternRP || false,
-            violations: message?.params?.blueScores?.violations || [],
-        },
-        red: {
-            auto: {
-                classified: message?.params?.redScores?.autoClassifiedArtifacts || 0,
-                overflow: message?.params?.redScores?.autoOverflowArtifacts || 0,
-                motifs: (message?.params?.redScores?.autoPatternPoints || 0) / 2,
-                robot1Leave: message?.params?.redScores?.robot1Auto || false,
-                robot2Leave: message?.params?.redScores?.robot2Auto || false,
-            },
-            teleop: {
-                classified: message?.params?.redScores?.teleopClassifiedArtifacts || 0,
-                overflow: message?.params?.redScores?.teleopOverflowArtifacts || 0,
-                depot: message?.params?.redScores?.teleopDepotArtifacts || 0,
-                motifs: (message?.params?.redScores?.teleopPatternPoints || 0) / 2,
-                robot1Base: parseBaseFromString(message?.params?.redScores?.robot1Teleop || ''),
-                robot2Base: parseBaseFromString(message?.params?.redScores?.robot2Teleop || ''),
-            },
-            minorFouls: message?.params?.redScores?.minorFouls || 0,
-            majorFouls: message?.params?.redScores?.majorFouls || 0,
-            foulPointsCommitted: message?.params?.redScores?.foulPointsCommitted || 0,
-            preFoulTotal: message?.params?.redScores?.preFoulTotal || 0,
-            movementRP: message?.params?.redScores?.movementRP || false,
-            goalRP: message?.params?.redScores?.goalRP || false,
-            patternRP: message?.params?.redScores?.patternRP || false,
-            violations: message?.params?.redScores?.violations || [],
-        },
+        blue: createAllianceScores(message?.params?.blueScores),
+        red: createAllianceScores(message?.params?.redScores),
         eventHighScore: message?.params?.blueHighScore || message?.params?.redHighScore || false,
         blueTeams: [
             {
@@ -162,6 +114,39 @@ export function createScoresFromMessage(message: any): Scores {
     }
 }
 
+function createAllianceScores(scores: any): AllianceScores {
+    return {
+        auto: {
+            hiveTips: parseCount(scores?.autoHiveTips),
+            robot1Leave: scores?.autoRobot1Leave || false,
+            robot2Leave: scores?.autoRobot2Leave || false,
+            robot1Park: scores?.autoRobot1Park || false,
+            robot2Park: scores?.autoRobot2Park || false,
+        },
+        teleop: {
+            hiveTips: parseCount(scores?.teleopHiveTips),
+            flowers: parseCount(scores?.flowersOwned),
+            cell: parseCount(scores?.teleopHivePollenNectar),
+            garden: parseCount(scores?.teleopGardenPollenNectar),
+            robot1Park: scores?.teleopRobot1Park || false,
+            robot2Park: scores?.teleopRobot2Park || false,
+        },
+        minorFouls: scores?.minorFouls || 0,
+        majorFouls: scores?.majorFouls || 0,
+        foulPointsCommitted: scores?.foulPointsCommitted || 0,
+        preFoulTotal: scores?.preFoulTotal || 0,
+        swarmRP: scores?.swarmRP || false,
+        pollinator1RP: scores?.pollinator1RP || false,
+        pollinator2RP: scores?.pollinator2RP || false,
+        violations: parseViolations(scores?.violations),
+    }
+}
+
+// FTCLive sends -1 for a count that a referee has not entered yet
+function parseCount(count?: number): number {
+    return Math.max(count || 0, 0);
+}
+
 export type AllianceScores = {
     auto: AutoScores
     teleop: TeleopScores
@@ -169,51 +154,42 @@ export type AllianceScores = {
     majorFouls: number
     foulPointsCommitted: number
     preFoulTotal: number
-    movementRP: boolean
-    goalRP: boolean
-    patternRP: boolean
+    swarmRP: boolean
+    pollinator1RP: boolean
+    pollinator2RP: boolean
     violations: Violation[]
 }
 
 export type AutoScores = {
-    classified: number
-    overflow: number
-    motifs: number
+    hiveTips: number
     robot1Leave: boolean
     robot2Leave: boolean
+    robot1Park: boolean
+    robot2Park: boolean
 }
 
 export type TeleopScores = {
-    classified: number
-    overflow: number
-    depot: number
-    motifs: number
-    robot1Base: Base
-    robot2Base: Base
-}
-
-export enum Base {
-    NONE, PARTIAL, FULL
-}
-
-export function parseBaseFromString(base: string): Base {
-    switch (base) {
-        case 'PARTIAL':
-            return Base.PARTIAL;
-        case 'FULL':
-            return Base.FULL;
-        default:
-            return Base.NONE;
-    }
+    hiveTips: number
+    flowers: number // FLOWERS owned at the end of the MATCH
+    cell: number // POLLEN and NECTAR left in the HIVE's CELLS
+    garden: number // POLLEN and NECTAR in the GARDEN
+    robot1Park: boolean
+    robot2Park: boolean
 }
 
 export enum Violation {
-    G417A = "G417.A",
-    G418A = "G418.A",
-    G418B = "G418.B",
-    G419B = "G419.B",
-    G206 = "G206",
-    G431C = "G431.C"
+    G402 = "G402",
+    G408 = "G408",
+    G410 = "G410",
+    G417 = "G417",
+    G418 = "G418",
+    G426 = "G426"
+}
+
+// Keeps only the violations that have a banner; a code may end in a sub-letter, such as G418.A
+function parseViolations(codes?: string[]): Violation[] {
+    const rules = (codes || []).map((code) => code.split('.')[0] as Violation);
+    return Object.values(Violation).filter((violation) => rules.includes(violation));
 }
 
 export type Team = {
@@ -240,7 +216,7 @@ export enum Alliance {
 }
 
 export enum NumericScoreBadgeType {
-    CLASSIFIED, OVERFLOW, DEPOT, PATTERN
+    HIVE_TIPS, FLOWERS, CELL, GARDEN
 }
 
 // MARK: - ALLIANCE SELECTION MESSAGE

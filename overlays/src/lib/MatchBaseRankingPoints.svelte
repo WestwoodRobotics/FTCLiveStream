@@ -11,13 +11,13 @@
 
 <!-- svelte-ignore a11y_missing_attribute -->
 <div id="match-base-ranking-points-element">
-	<img src={scores?.blue.movementRP ? rp.blueMovement : rp.blueMovementShaded} />
-	<img src={scores?.blue.goalRP ? rp.blueGoal : rp.blueGoalShaded} />
-	<img src={scores?.blue.patternRP ? rp.bluePattern : rp.bluePatternShaded} />
+	<img src={scores?.red.swarmRP ? rp.redSwarm : rp.redSwarmShaded} />
+	<img src={scores?.red.pollinator1RP ? rp.pollinator1 : rp.pollinator1Shaded} />
+	<img src={scores?.red.pollinator2RP ? rp.pollinator2 : rp.pollinator2Shaded} />
 
-	<img src={scores?.red.patternRP ? rp.redPattern : rp.redPatternShaded} />
-	<img src={scores?.red.goalRP ? rp.redGoal : rp.redGoalShaded} />
-	<img src={scores?.red.movementRP ? rp.redMovement : rp.redMovementShaded} />
+	<img src={scores?.blue.pollinator2RP ? rp.pollinator2 : rp.pollinator2Shaded} />
+	<img src={scores?.blue.pollinator1RP ? rp.pollinator1 : rp.pollinator1Shaded} />
+	<img src={scores?.blue.swarmRP ? rp.blueSwarm : rp.blueSwarmShaded} />
 </div>
 
 <style>

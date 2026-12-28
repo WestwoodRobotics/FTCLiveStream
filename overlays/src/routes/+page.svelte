@@ -40,6 +40,7 @@
 	let pickUpControllersAudio: HTMLAudioElement;
 	let threeTwoOneAudio: HTMLAudioElement;
 	let teleopStartAudio: HTMLAudioElement;
+	let flowersOpenAudio: HTMLAudioElement;
 	let endgameAudio: HTMLAudioElement;
 	let matchEndAudio: HTMLAudioElement;
 	let resultsAudio: HTMLAudioElement;
@@ -93,6 +94,7 @@
 		pickUpControllersAudio = new Audio(audios.pickUpControllers);
 		threeTwoOneAudio = new Audio(audios.threeTwoOne);
 		teleopStartAudio = new Audio(audios.teleopStart);
+		flowersOpenAudio = new Audio(audios.flowersOpen);
 		endgameAudio = new Audio(audios.endgame);
 		matchEndAudio = new Audio(audios.matchEnd);
 		resultsAudio = new Audio(audios.results);
@@ -103,6 +105,7 @@
 		pickUpControllersAudio.load();
 		threeTwoOneAudio.load();
 		teleopStartAudio.load();
+		flowersOpenAudio.load();
 		endgameAudio.load();
 		matchEndAudio.load();
 		resultsAudio.load();
@@ -392,6 +395,8 @@
 
 		if (offsetSec > 138) {
 			matchState = MatchState.ENDGAME;
+		} else if (offsetSec > 98) {
+			matchState = MatchState.FLOWERS;
 		} else if (offsetSec > 38) {
 			matchState = MatchState.TELEOP;
 		} else if (offsetSec > 30) {
@@ -441,6 +446,13 @@
 				}
 
 				matchState = MatchState.ENDGAME;
+			} else if (timer <= 60) {
+				if (matchState !== MatchState.FLOWERS) {
+					flowersOpenAudio.currentTime = 0;
+					flowersOpenAudio.play();
+				}
+
+				matchState = MatchState.FLOWERS;
 			} else if (timer <= 120) {
 				if (matchState !== MatchState.TELEOP) {
 					teleopStartAudio.currentTime = 0;

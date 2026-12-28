@@ -4,19 +4,20 @@
 	import { fade } from 'svelte/transition';
 
 	import { MatchState } from './states';
-	import { Alliance, Base, NumericScoreBadgeType, type Scores } from './types';
+	import { Alliance, NumericScoreBadgeType, type Scores } from './types';
 	import NumericScoreBadge from './NumericScoreBadge.svelte';
-	import BaseScoreBadge from './BaseScoreBadge.svelte';
+	import ParkScoreBadge from './ParkScoreBadge.svelte';
 
 	export let matchState: MatchState;
 	export let scores: Scores | null;
 
+	// Distances from the left edge for red, and from the right edge for blue
 	let positions = {
-		classified: { x: 928, y: 532 },
-		overflow: { x: 704, y: 996 },
-		pattern: { x: 816, y: 764 },
-		depot: { x: 704, y: 532 },
-		base: { x: 2366, y: 1824 }
+		hiveTips: { x: 928, y: 532 },
+		flowers: { x: 704, y: 532 },
+		cell: { x: 816, y: 764 },
+		garden: { x: 704, y: 996 },
+		park: { x: 1186, y: 1824 }
 	};
 </script>
 
@@ -28,117 +29,51 @@
 >
 	{#if matchState >= MatchState.SHOW_MATCH}
 		<pos-block
-			top={positions.classified.y}
-			left={positions.classified.x}
-			in:fade={{ duration: 500 }}
-			out:fade={{ duration: 500 }}
-		>
-			<NumericScoreBadge
-				alliance={Alliance.BLUE}
-				type={NumericScoreBadgeType.CLASSIFIED}
-				bind:matchState
-				bind:scores
-			/>
-		</pos-block>
-
-		<pos-block
-			top={positions.classified.y}
-			right={positions.classified.x}
+			top={positions.hiveTips.y}
+			left={positions.hiveTips.x}
 			in:fade={{ duration: 500 }}
 			out:fade={{ duration: 500 }}
 		>
 			<NumericScoreBadge
 				alliance={Alliance.RED}
-				type={NumericScoreBadgeType.CLASSIFIED}
-				bind:matchState
+				type={NumericScoreBadgeType.HIVE_TIPS}
 				bind:scores
 			/>
 		</pos-block>
 
 		<pos-block
-			top={positions.overflow.y}
-			left={positions.overflow.x}
+			top={positions.hiveTips.y}
+			right={positions.hiveTips.x}
 			in:fade={{ duration: 500 }}
 			out:fade={{ duration: 500 }}
 		>
 			<NumericScoreBadge
 				alliance={Alliance.BLUE}
-				type={NumericScoreBadgeType.OVERFLOW}
-				bind:matchState
-				bind:scores
-			/>
-		</pos-block>
-
-		<pos-block
-			top={positions.overflow.y}
-			right={positions.overflow.x}
-			in:fade={{ duration: 500 }}
-			out:fade={{ duration: 500 }}
-		>
-			<NumericScoreBadge
-				alliance={Alliance.RED}
-				type={NumericScoreBadgeType.OVERFLOW}
-				bind:matchState
+				type={NumericScoreBadgeType.HIVE_TIPS}
 				bind:scores
 			/>
 		</pos-block>
 	{/if}
 
-	{#if [MatchState.AUTO_END, MatchState.TRANSITION, MatchState.ENDGAME, MatchState.FINISHED].includes(matchState)}
+	{#if matchState >= MatchState.FLOWERS}
 		<pos-block
-			top={positions.pattern.y}
-			left={positions.pattern.x}
+			top={positions.flowers.y}
+			left={positions.flowers.x}
+			in:fade={{ duration: 500 }}
+			out:fade={{ duration: 500 }}
+		>
+			<NumericScoreBadge alliance={Alliance.RED} type={NumericScoreBadgeType.FLOWERS} bind:scores />
+		</pos-block>
+
+		<pos-block
+			top={positions.flowers.y}
+			right={positions.flowers.x}
 			in:fade={{ duration: 500 }}
 			out:fade={{ duration: 500 }}
 		>
 			<NumericScoreBadge
 				alliance={Alliance.BLUE}
-				type={NumericScoreBadgeType.PATTERN}
-				bind:matchState
-				bind:scores
-			/>
-		</pos-block>
-
-		<pos-block
-			top={positions.pattern.y}
-			right={positions.pattern.x}
-			in:fade={{ duration: 500 }}
-			out:fade={{ duration: 500 }}
-		>
-			<NumericScoreBadge
-				alliance={Alliance.RED}
-				type={NumericScoreBadgeType.PATTERN}
-				bind:matchState
-				bind:scores
-			/>
-		</pos-block>
-	{/if}
-
-	{#if matchState >= MatchState.TELEOP}
-		<pos-block
-			top={positions.depot.y}
-			left={positions.depot.x}
-			in:fade={{ duration: 500 }}
-			out:fade={{ duration: 500 }}
-		>
-			<NumericScoreBadge
-				alliance={Alliance.BLUE}
-				type={NumericScoreBadgeType.DEPOT}
-				bind:matchState
-				bind:scores
-			/>
-		</pos-block>
-
-		<pos-block
-			top={positions.depot.y}
-			right={positions.depot.x}
-			in:fade={{ duration: 500 }}
-			out:fade={{ duration: 500 }}
-		>
-			<NumericScoreBadge
-				alliance={Alliance.RED}
-				type={NumericScoreBadgeType.DEPOT}
-				bind:matchState
+				type={NumericScoreBadgeType.FLOWERS}
 				bind:scores
 			/>
 		</pos-block>
@@ -146,21 +81,59 @@
 
 	{#if matchState >= MatchState.ENDGAME}
 		<pos-block
-			top={positions.base.y}
-			left={positions.base.x}
+			top={positions.cell.y}
+			left={positions.cell.x}
 			in:fade={{ duration: 500 }}
 			out:fade={{ duration: 500 }}
 		>
-			<BaseScoreBadge alliance={Alliance.BLUE} bind:scores />
+			<NumericScoreBadge alliance={Alliance.RED} type={NumericScoreBadgeType.CELL} bind:scores />
 		</pos-block>
 
 		<pos-block
-			top={positions.base.y}
-			right={positions.base.x}
+			top={positions.cell.y}
+			right={positions.cell.x}
 			in:fade={{ duration: 500 }}
 			out:fade={{ duration: 500 }}
 		>
-			<BaseScoreBadge alliance={Alliance.RED} bind:scores />
+			<NumericScoreBadge alliance={Alliance.BLUE} type={NumericScoreBadgeType.CELL} bind:scores />
+		</pos-block>
+
+		<pos-block
+			top={positions.garden.y}
+			left={positions.garden.x}
+			in:fade={{ duration: 500 }}
+			out:fade={{ duration: 500 }}
+		>
+			<NumericScoreBadge alliance={Alliance.RED} type={NumericScoreBadgeType.GARDEN} bind:scores />
+		</pos-block>
+
+		<pos-block
+			top={positions.garden.y}
+			right={positions.garden.x}
+			in:fade={{ duration: 500 }}
+			out:fade={{ duration: 500 }}
+		>
+			<NumericScoreBadge alliance={Alliance.BLUE} type={NumericScoreBadgeType.GARDEN} bind:scores />
+		</pos-block>
+	{/if}
+
+	{#if [MatchState.AUTO_END, MatchState.TRANSITION, MatchState.ENDGAME, MatchState.FINISHED].includes(matchState)}
+		<pos-block
+			top={positions.park.y}
+			left={positions.park.x}
+			in:fade={{ duration: 500 }}
+			out:fade={{ duration: 500 }}
+		>
+			<ParkScoreBadge alliance={Alliance.RED} bind:matchState bind:scores />
+		</pos-block>
+
+		<pos-block
+			top={positions.park.y}
+			right={positions.park.x}
+			in:fade={{ duration: 500 }}
+			out:fade={{ duration: 500 }}
+		>
+			<ParkScoreBadge alliance={Alliance.BLUE} bind:matchState bind:scores />
 		</pos-block>
 	{/if}
 </div>

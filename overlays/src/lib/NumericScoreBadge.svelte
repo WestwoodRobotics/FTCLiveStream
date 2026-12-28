@@ -2,87 +2,47 @@
 
 <script lang="ts">
 	import { badges } from './assets';
-	import { MatchState } from './states';
-	import { Alliance, NumericScoreBadgeType, type Scores } from './types';
+	import { Alliance, NumericScoreBadgeType, type AllianceScores, type Scores } from './types';
 
 	export let alliance: Alliance;
 	export let type: NumericScoreBadgeType;
-	export let matchState: MatchState;
 	export let scores: Scores | null;
 
+	const { game } = badges;
+
+	const images = {
+		[NumericScoreBadgeType.HIVE_TIPS]: { blue: game.blueHiveTips, red: game.redHiveTips },
+		[NumericScoreBadgeType.FLOWERS]: { blue: game.blueFlowers, red: game.redFlowers },
+		[NumericScoreBadgeType.CELL]: { blue: game.blueCell, red: game.redCell },
+		[NumericScoreBadgeType.GARDEN]: { blue: game.blueGarden, red: game.redGarden }
+	};
+
+	let color: 'blue' | 'red';
 	let score: number;
 
-	$: {
-		const isAutoNotTeleopNotConversePotentiallyInverse = matchState < MatchState.TELEOP;
+	$: color = alliance === Alliance.BLUE ? 'blue' : 'red';
+	$: score = scores ? getScore(scores[color]) : 0;
 
+	function getScore({ auto, teleop }: AllianceScores): number {
 		switch (type) {
-			case NumericScoreBadgeType.CLASSIFIED:
-				score = scores
-					? alliance === Alliance.BLUE
-						? isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.blue.auto.classified
-							: scores.blue.teleop.classified
-						: isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.red.auto.classified
-							: scores.red.teleop.classified
-					: 0;
-				break;
-			case NumericScoreBadgeType.OVERFLOW:
-				score = scores
-					? alliance === Alliance.BLUE
-						? isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.blue.auto.overflow
-							: scores.blue.teleop.overflow
-						: isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.red.auto.overflow
-							: scores.red.teleop.overflow
-					: 0;
-				break;
-			case NumericScoreBadgeType.DEPOT:
-				score = scores
-					? alliance === Alliance.BLUE
-						? scores.blue.teleop.depot
-						: scores.red.teleop.depot
-					: 0;
-				break;
-			case NumericScoreBadgeType.PATTERN:
-				score = scores
-					? alliance === Alliance.BLUE
-						? isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.blue.auto.motifs
-							: scores.blue.teleop.motifs
-						: isAutoNotTeleopNotConversePotentiallyInverse
-							? scores.red.auto.motifs
-							: scores.red.teleop.motifs
-					: 0;
-				break;
+			case NumericScoreBadgeType.HIVE_TIPS:
+				// The POLLINATOR RPs count every TIP in the MATCH, so AUTO TIPS stay in the total
+				return auto.hiveTips + teleop.hiveTips;
+			case NumericScoreBadgeType.FLOWERS:
+				return teleop.flowers;
+			case NumericScoreBadgeType.CELL:
+				return teleop.cell;
+			case NumericScoreBadgeType.GARDEN:
+				return teleop.garden;
 		}
 	}
 </script>
 
 <!-- svelte-ignore a11y_missing_attribute -->
 <div class="numeric-score-badge-element zstack">
-	{#if alliance === Alliance.BLUE}
-		{#if type === NumericScoreBadgeType.CLASSIFIED}
-			<img src={badges.game.blueClassified} />
-		{:else if type === NumericScoreBadgeType.OVERFLOW}
-			<img src={badges.game.blueOverflown} />
-		{:else if type === NumericScoreBadgeType.DEPOT}
-			<img src={badges.game.blueDepot} />
-		{:else if type === NumericScoreBadgeType.PATTERN}
-			<img src={badges.game.blueMotifs} />
-		{/if}
-	{:else if type === NumericScoreBadgeType.CLASSIFIED}
-		<img src={badges.game.redClassified} />
-	{:else if type === NumericScoreBadgeType.OVERFLOW}
-		<img src={badges.game.redOverflown} />
-	{:else if type === NumericScoreBadgeType.DEPOT}
-		<img src={badges.game.redDepot} />
-	{:else if type === NumericScoreBadgeType.PATTERN}
-		<img src={badges.game.redMotifs} />
-	{/if}
+	<img src={images[type][color]} />
 
-	<div class="score" class:blue={alliance === Alliance.BLUE} class:red={alliance === Alliance.RED}>
+	<div class="score {color}">
 		<h2>{score}</h2>
 	</div>
 </div>
@@ -99,11 +59,11 @@
 			align-items: center;
 			justify-content: center;
 
-			&.blue {
+			&.red {
 				margin-left: 96px;
 			}
 
-			&.red {
+			&.blue {
 				margin-right: 96px;
 			}
 

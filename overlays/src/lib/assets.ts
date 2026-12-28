@@ -1,12 +1,12 @@
 // Badges — Game
-import BlueClassifiedGameBadge from '$lib/assets/badges/game/blue-classified.webp';
-import RedClassifiedGameBadge from '$lib/assets/badges/game/red-classified.webp';
-import BlueOverflownGameBadge from '$lib/assets/badges/game/blue-overflown.webp';
-import RedOverflownGameBadge from '$lib/assets/badges/game/red-overflown.webp';
-import BlueMotifsGameBadge from '$lib/assets/badges/game/blue-motifs.webp';
-import RedMotifsGameBadge from '$lib/assets/badges/game/red-motifs.webp';
-import BlueDepotGameBadge from '$lib/assets/badges/game/blue-depot.webp';
-import RedDepotGameBadge from '$lib/assets/badges/game/red-depot.webp';
+import BlueHiveTipsGameBadge from '$lib/assets/badges/game/blue-hive-tips.webp';
+import RedHiveTipsGameBadge from '$lib/assets/badges/game/red-hive-tips.webp';
+import BlueFlowersGameBadge from '$lib/assets/badges/game/blue-flowers.webp';
+import RedFlowersGameBadge from '$lib/assets/badges/game/red-flowers.webp';
+import BlueCellGameBadge from '$lib/assets/badges/game/blue-cell.webp';
+import RedCellGameBadge from '$lib/assets/badges/game/red-cell.webp';
+import BlueGardenGameBadge from '$lib/assets/badges/game/blue-garden.webp';
+import RedGardenGameBadge from '$lib/assets/badges/game/red-garden.webp';
 import BlueParkingGameBadge from '$lib/assets/badges/game/blue-parking.webp';
 import RedParkingGameBadge from '$lib/assets/badges/game/red-parking.webp';
 
@@ -29,18 +29,18 @@ import TieResultsBanner from '$lib/assets/banners/results/tie.webp';
 import EventHighScoreResultsBanner from '$lib/assets/banners/results/event-high-score.webp';
 
 // Banners — Violations
-import BlueG206ViolationBanner from '$lib/assets/banners/violations/blue-g206.webp';
-import RedG206ViolationBanner from '$lib/assets/banners/violations/red-g206.webp';
-import BlueG417AViolationBanner from '$lib/assets/banners/violations/blue-g417a.webp';
-import RedG417AViolationBanner from '$lib/assets/banners/violations/red-g417a.webp';
-import BlueG418AViolationBanner from '$lib/assets/banners/violations/blue-g418a.webp';
-import RedG418AViolationBanner from '$lib/assets/banners/violations/red-g418a.webp';
-import BlueG418BViolationBanner from '$lib/assets/banners/violations/blue-g418b.webp';
-import RedG418BViolationBanner from '$lib/assets/banners/violations/red-g418b.webp';
-import BlueG419BViolationBanner from '$lib/assets/banners/violations/blue-g419b.webp';
-import RedG419BViolationBanner from '$lib/assets/banners/violations/red-g419b.webp';
-import BlueG431CViolationBanner from '$lib/assets/banners/violations/blue-g431c.webp';
-import RedG431CViolationBanner from '$lib/assets/banners/violations/red-g431c.webp';
+import BlueG402ViolationBanner from '$lib/assets/banners/violations/blue-g402.webp';
+import RedG402ViolationBanner from '$lib/assets/banners/violations/red-g402.webp';
+import BlueG408ViolationBanner from '$lib/assets/banners/violations/blue-g408.webp';
+import RedG408ViolationBanner from '$lib/assets/banners/violations/red-g408.webp';
+import BlueG410ViolationBanner from '$lib/assets/banners/violations/blue-g410.webp';
+import RedG410ViolationBanner from '$lib/assets/banners/violations/red-g410.webp';
+import BlueG417ViolationBanner from '$lib/assets/banners/violations/blue-g417.webp';
+import RedG417ViolationBanner from '$lib/assets/banners/violations/red-g417.webp';
+import BlueG418ViolationBanner from '$lib/assets/banners/violations/blue-g418.webp';
+import RedG418ViolationBanner from '$lib/assets/banners/violations/red-g418.webp';
+import BlueG426ViolationBanner from '$lib/assets/banners/violations/blue-g426.webp';
+import RedG426ViolationBanner from '$lib/assets/banners/violations/red-g426.webp';
 
 // Icons — General
 import AllianceSelectionIcon from '$lib/assets/icons/alliance-selection.webp';
@@ -53,28 +53,23 @@ import SilverMedalIcon from '$lib/assets/icons/medals/silver.webp';
 import BronzeMedalIcon from '$lib/assets/icons/medals/bronze.webp';
 
 // Icons — Locations
-import PartialParkLocationIcon from '$lib/assets/icons/locations/partial-park.webp';
 import XmarkShadedLocationIcon from '$lib/assets/icons/locations/xmark-shaded.webp';
 import NoParkLocationIcon from '$lib/assets/icons/locations/no-park.webp';
 import CheckmarkLocationIcon from '$lib/assets/icons/locations/checkmark.webp';
 import XmarkLocationIcon from '$lib/assets/icons/locations/xmark.webp';
-import FullParkLocationIcon from '$lib/assets/icons/locations/full-park.webp';
+import ParkLocationIcon from '$lib/assets/icons/locations/park.webp';
 
 // Icons — Ranking Points
 import WinRankingPointsIcon from '$lib/assets/icons/ranking-points/win.webp';
 import WinShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/win-shaded.webp';
-import BlueMovementRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-movement.webp';
-import RedMovementRankingPointsIcon from '$lib/assets/icons/ranking-points/red-movement.webp';
-import BlueMovementShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-movement-shaded.webp';
-import RedMovementShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/red-movement-shaded.webp';
-import BlueGoalRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-goal.webp';
-import BlueGoalShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-goal-shaded.webp';
-import RedGoalRankingPointsIcon from '$lib/assets/icons/ranking-points/red-goal.webp';
-import RedGoalShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/red-goal-shaded.webp';
-import BluePatternRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-pattern.webp';
-import BluePatternShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-pattern-shaded.webp';
-import RedPatternRankingPointsIcon from '$lib/assets/icons/ranking-points/red-pattern.webp';
-import RedPatternShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/red-pattern-shaded.webp';
+import BlueSwarmRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-swarm.webp';
+import BlueSwarmShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/blue-swarm-shaded.webp';
+import RedSwarmRankingPointsIcon from '$lib/assets/icons/ranking-points/red-swarm.webp';
+import RedSwarmShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/red-swarm-shaded.webp';
+import Pollinator1RankingPointsIcon from '$lib/assets/icons/ranking-points/pollinator-1.webp';
+import Pollinator1ShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/pollinator-1-shaded.webp';
+import Pollinator2RankingPointsIcon from '$lib/assets/icons/ranking-points/pollinator-2.webp';
+import Pollinator2ShadedRankingPointsIcon from '$lib/assets/icons/ranking-points/pollinator-2-shaded.webp';
 
 // Layers — Overlays
 import BaseOverlay from '$lib/assets/layers/overlays/base.webp';
@@ -95,6 +90,7 @@ import AutoEndSound from '$lib/assets/audios/auto-end.wav';
 import PickUpControllersSound from '$lib/assets/audios/pick-up-controllers.wav';
 import ThreeTwoOneSound from '$lib/assets/audios/3-2-1.wav';
 import TeleopStartSound from '$lib/assets/audios/teleop-start.wav';
+import FlowersOpenSound from '$lib/assets/audios/flowers-open.wav';
 import EndgameSound from '$lib/assets/audios/end-game.wav';
 import MatchEndSound from '$lib/assets/audios/match-end.wav';
 import ResultsSound from '$lib/assets/audios/results.wav';
@@ -107,14 +103,14 @@ import TieVideo from '$lib/assets/videos/tie.webm';
 
 export const badges = {
     game: {
-        blueClassified: BlueClassifiedGameBadge,
-        redClassified: RedClassifiedGameBadge,
-        blueOverflown: BlueOverflownGameBadge,
-        redOverflown: RedOverflownGameBadge,
-        blueMotifs: BlueMotifsGameBadge,
-        redMotifs: RedMotifsGameBadge,
-        blueDepot: BlueDepotGameBadge,
-        redDepot: RedDepotGameBadge,
+        blueHiveTips: BlueHiveTipsGameBadge,
+        redHiveTips: RedHiveTipsGameBadge,
+        blueFlowers: BlueFlowersGameBadge,
+        redFlowers: RedFlowersGameBadge,
+        blueCell: BlueCellGameBadge,
+        redCell: RedCellGameBadge,
+        blueGarden: BlueGardenGameBadge,
+        redGarden: RedGardenGameBadge,
         blueParking: BlueParkingGameBadge,
         redParking: RedParkingGameBadge,
     },
@@ -138,18 +134,18 @@ export const banners = {
         eventHighScore: EventHighScoreResultsBanner,
     },
     violations: {
-        blueG206: BlueG206ViolationBanner,
-        redG206: RedG206ViolationBanner,
-        blueG417A: BlueG417AViolationBanner,
-        redG417A: RedG417AViolationBanner,
-        blueG418A: BlueG418AViolationBanner,
-        redG418A: RedG418AViolationBanner,
-        blueG418B: BlueG418BViolationBanner,
-        redG418B: RedG418BViolationBanner,
-        blueG419B: BlueG419BViolationBanner,
-        redG419B: RedG419BViolationBanner,
-        blueG431C: BlueG431CViolationBanner,
-        redG431C: RedG431CViolationBanner,
+        blueG402: BlueG402ViolationBanner,
+        redG402: RedG402ViolationBanner,
+        blueG408: BlueG408ViolationBanner,
+        redG408: RedG408ViolationBanner,
+        blueG410: BlueG410ViolationBanner,
+        redG410: RedG410ViolationBanner,
+        blueG417: BlueG417ViolationBanner,
+        redG417: RedG417ViolationBanner,
+        blueG418: BlueG418ViolationBanner,
+        redG418: RedG418ViolationBanner,
+        blueG426: BlueG426ViolationBanner,
+        redG426: RedG426ViolationBanner,
     },
 };
 
@@ -163,28 +159,23 @@ export const icons = {
         bronze: BronzeMedalIcon,
     },
     locations: {
-        partialPark: PartialParkLocationIcon,
         xmarkShaded: XmarkShadedLocationIcon,
         noPark: NoParkLocationIcon,
         checkmark: CheckmarkLocationIcon,
         xmark: XmarkLocationIcon,
-        fullPark: FullParkLocationIcon,
+        park: ParkLocationIcon,
     },
     rankingPoints: {
         win: WinRankingPointsIcon,
         winShaded: WinShadedRankingPointsIcon,
-        blueMovement: BlueMovementRankingPointsIcon,
-        redMovement: RedMovementRankingPointsIcon,
-        blueMovementShaded: BlueMovementShadedRankingPointsIcon,
-        redMovementShaded: RedMovementShadedRankingPointsIcon,
-        blueGoal: BlueGoalRankingPointsIcon,
-        blueGoalShaded: BlueGoalShadedRankingPointsIcon,
-        redGoal: RedGoalRankingPointsIcon,
-        redGoalShaded: RedGoalShadedRankingPointsIcon,
-        bluePattern: BluePatternRankingPointsIcon,
-        bluePatternShaded: BluePatternShadedRankingPointsIcon,
-        redPattern: RedPatternRankingPointsIcon,
-        redPatternShaded: RedPatternShadedRankingPointsIcon,
+        blueSwarm: BlueSwarmRankingPointsIcon,
+        blueSwarmShaded: BlueSwarmShadedRankingPointsIcon,
+        redSwarm: RedSwarmRankingPointsIcon,
+        redSwarmShaded: RedSwarmShadedRankingPointsIcon,
+        pollinator1: Pollinator1RankingPointsIcon,
+        pollinator1Shaded: Pollinator1ShadedRankingPointsIcon,
+        pollinator2: Pollinator2RankingPointsIcon,
+        pollinator2Shaded: Pollinator2ShadedRankingPointsIcon,
     },
 };
 
@@ -210,6 +201,7 @@ export const audios = {
     pickUpControllers: PickUpControllersSound,
     threeTwoOne: ThreeTwoOneSound,
     teleopStart: TeleopStartSound,
+    flowersOpen: FlowersOpenSound,
     endgame: EndgameSound,
     matchEnd: MatchEndSound,
     results: ResultsSound,

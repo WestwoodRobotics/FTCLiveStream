@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTX GEMS League Meet 1</title>
+  <meta name="description" content="Watch the 2026 BIOBUZZ CTX GEMS League Meet 1 (Diamond & Emerald) live from Westwood High School, Austin TX.">
+  <meta property="og:title" content="CTX GEMS League Meet 1 — Live">
+  <meta property="og:description" content="Diamond & Emerald League Meet 1 · Sat, Nov 7, 2026 · Westwood High School">
+  <meta property="og:image" content="https://event.westwoodrobots.org/diamond.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <style>
+    :root {
+      --bg: #000;
+      --panel: #0d1a1e;
+      --panel-2: #10242a;
+      --line: #1f3a42;
+      --text: #fff;
+      --muted: #9fb4ba;
+      --teal: #2a8ea3;
+      --diamond: #5aa9e6;
+      --emerald: #2fd6a7;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg) radial-gradient(ellipse at 100% 0%, #0b3a48 0%, transparent 55%) no-repeat;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 16px 48px; }
+
+    header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .eyebrow { color: var(--muted); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 4px; }
+    h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.05; margin: 0; font-weight: 800; letter-spacing: -.02em; }
+    h1 span { font-weight: 400; }
+    .live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+    .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 0 #e5484d88; animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } }
+
+    .streams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px; }
+    .stream { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+    .player { position: relative; aspect-ratio: 16 / 9; background: #000; }
+    .player button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+    .player img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .player button::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+      border-radius: 50%; background: rgba(0,0,0,.65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 36px no-repeat;
+      transition: transform .15s, background-color .15s;
+    }
+    .player button:hover::after, .player button:focus-visible::after { transform: scale(1.08); background-color: #e5484d; }
+    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .meta { padding: 18px 20px 20px; }
+    .meta h2 { margin: 0 0 2px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+    .meta h2 i { width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: var(--accent); }
+    .meta p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; background: var(--panel-2); border: 1px solid var(--line); }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #001014; }
+
+    .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 32px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+    .card p { margin: 0; }
+
+    details { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 600; }
+    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 14px; }
+    .teams h4 { margin: 0 0 8px; font-size: 15px; }
+    .teams ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .teams li a { display: block; padding: 4px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; font-size: 14px; text-decoration: none; }
+    .teams li a:hover { border-color: var(--accent); }
+
+    footer { margin-top: 40px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    footer p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">2026–27 <i>FIRST</i> Tech Challenge · BIOBUZZ™</p>
+        <h1>CTX GEMS League <span>Meet 1</span></h1>
+      </div>
+      <span class="live">Saturday, November 7, 2026</span>
+    </header>
+
+    <main>
+      <section class="streams">
+        <article class="stream" style="--accent: var(--diamond)">
+          <div class="player">
+            <button type="button" data-video="1Gq5v8ZLZzo" aria-label="Play Diamond League Meet 1 livestream">
+              <img src="diamond.png" alt="CTX GEMS League — Diamond Meet 1" width="1920" height="1080">
+            </button>
+          </div>
+          <div class="meta">
+            <h2><i></i>Diamond League</h2>
+            <p>Event code USTXCEGDM1 · 17 teams</p>
+            <div class="links">
+              <a class="btn primary" href="https://www.youtube.com/live/1Gq5v8ZLZzo" target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="btn" href="https://ftc-events.firstinspires.org/2026/USTXCEGDM1" target="_blank" rel="noopener">Schedule &amp; results</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="stream" style="--accent: var(--emerald)">
+          <div class="player">
+            <button type="button" data-video="pY7lDVwHnJA" aria-label="Play Emerald League Meet 1 livestream">
+              <img src="emerald.png" alt="CTX GEMS League — Emerald Meet 1" width="1920" height="1080">
+            </button>
+          </div>
+          <div class="meta">
+            <h2><i></i>Emerald League</h2>
+            <p>Event code USTXCEGEM1 · 18 teams</p>
+            <div class="links">
+              <a class="btn primary" href="https://www.youtube.com/live/pY7lDVwHnJA" target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="btn" href="https://ftc-events.firstinspires.org/2026/USTXCEGEM1" target="_blank" rel="noopener">Schedule &amp; results</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="info">
+        <div class="card">
+          <h3>Date</h3>
+          <p>Saturday, November 7, 2026</p>
+        </div>
+        <div class="card">
+          <h3>Venue</h3>
+          <p>Westwood High School<br>
+            <a href="https://maps.google.com/?q=12400+Mellow+Meadow+Drive,+Austin,+TX" target="_blank" rel="noopener">12400 Mellow Meadow Dr, Austin, TX</a></p>
+        </div>
+        <div class="card">
+          <h3>Hosted by</h3>
+          <p>Westwood Robotics &amp; FRC Team 2583 Orange Dynamite</p>
+        </div>
+      </section>
+
+      <details>
+        <summary>Teams competing</summary>
+        <div class="teams">
+          <div style="--accent: var(--diamond)">
+            <h4>Diamond League</h4>
+            <ul data-teams="18886 19380 20240 24167 24171 26371 26373 30463 30477 31666 31862 34324 36500 36633 36873 37930 37931"></ul>
+          </div>
+          <div style="--accent: var(--emerald)">
+            <h4>Emerald League</h4>
+            <ul data-teams="17113 23361 24168 24170 26123 26372 32317 32548 32549 32610 32611 32612 32613 35779 36008 37345 37431 37687"></ul>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer>
+      <p><i>FIRST</i>®, <i>FIRST</i>® Tech Challenge, FTC®, <i>FIRST</i>® CANOPY™, BIOBUZZ™, and all accompanying logos are trademarks of For Inspiration and Recognition of Science and Technology (<i>FIRST</i>®). Used by special permission. <i>FIRST</i> is not overseeing, involved with, or responsible for this site.</p>
+      <p>© 2026 FRC Team 2583 Orange Dynamite and Contributors.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Swap the thumbnail for the YouTube player only when clicked, so the page loads fast
+    document.querySelectorAll('[data-video]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.video}?autoplay=1&rel=0`;
+        iframe.title = btn.getAttribute('aria-label');
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        btn.replaceWith(iframe);
+      });
+    });
+
+    document.querySelectorAll('[data-teams]').forEach((ul) => {
+      ul.innerHTML = ul.dataset.teams.split(' ')
+        .map((n) => `<li><a href="https://ftc-events.firstinspires.org/2026/team/${n}" target="_blank" rel="noopener">${n}</a></li>`)
+        .join('');
+    });
+  </script>
+</body>
+</html>

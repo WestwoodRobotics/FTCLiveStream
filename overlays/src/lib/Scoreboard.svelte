@@ -10,27 +10,27 @@
 	<div class="alliance-group">
 		<div class="fouls-group">
 			<div class="foul">
-				<h4>{scores?.blue.minorFouls}</h4>
+				<h4>{scores?.red.minorFouls}</h4>
 			</div>
 			<div class="foul">
-				<h4>{scores?.blue.majorFouls}</h4>
+				<h4>{scores?.red.majorFouls}</h4>
 			</div>
 		</div>
 		<div class="score">
-			<h1>{(scores?.blue?.preFoulTotal || 0) + (scores?.red?.foulPointsCommitted || 0)}</h1>
+			<h1>{(scores?.red?.preFoulTotal || 0) + (scores?.blue?.foulPointsCommitted || 0)}</h1>
 		</div>
 	</div>
 
 	<div class="alliance-group">
 		<div class="score">
-			<h1>{(scores?.red?.preFoulTotal || 0) + (scores?.blue?.foulPointsCommitted || 0)}</h1>
+			<h1>{(scores?.blue?.preFoulTotal || 0) + (scores?.red?.foulPointsCommitted || 0)}</h1>
 		</div>
 		<div class="fouls-group">
 			<div class="foul">
-				<h4>{scores?.red.minorFouls}</h4>
+				<h4>{scores?.blue.minorFouls}</h4>
 			</div>
 			<div class="foul">
-				<h4>{scores?.red.majorFouls}</h4>
+				<h4>{scores?.blue.majorFouls}</h4>
 			</div>
 		</div>
 	</div>

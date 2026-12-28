@@ -17,33 +17,33 @@
 
 	function violationProvisioning(alliance: Alliance, violation: Violation): string {
 		switch (violation) {
-			case Violation.G206:
-				return alliance == Alliance.BLUE ? violations.blueG206 : violations.redG206;
-			case Violation.G417A:
-				return alliance == Alliance.BLUE ? violations.blueG417A : violations.redG417A;
-			case Violation.G418A:
-				return alliance == Alliance.BLUE ? violations.blueG418A : violations.redG418A;
-			case Violation.G418B:
-				return alliance == Alliance.BLUE ? violations.blueG418B : violations.redG418B;
-			case Violation.G419B:
-				return alliance == Alliance.BLUE ? violations.blueG419B : violations.redG419B;
-			case Violation.G431C:
-				return alliance == Alliance.BLUE ? violations.blueG431C : violations.redG431C;
+			case Violation.G402:
+				return alliance == Alliance.BLUE ? violations.blueG402 : violations.redG402;
+			case Violation.G408:
+				return alliance == Alliance.BLUE ? violations.blueG408 : violations.redG408;
+			case Violation.G410:
+				return alliance == Alliance.BLUE ? violations.blueG410 : violations.redG410;
+			case Violation.G417:
+				return alliance == Alliance.BLUE ? violations.blueG417 : violations.redG417;
+			case Violation.G418:
+				return alliance == Alliance.BLUE ? violations.blueG418 : violations.redG418;
+			case Violation.G426:
+				return alliance == Alliance.BLUE ? violations.blueG426 : violations.redG426;
 		}
 	}
 </script>
 
 <!-- svelte-ignore a11y_missing_attribute -->
 <div id="results-violations">
-	<div class="violations-group" class:remove-top-margin={noBlueCards}>
-		{#each results?.blue.violations as violation}
-			<img src={violationProvisioning(Alliance.BLUE, violation)} />
-		{/each}
-	</div>
-
 	<div class="violations-group" class:remove-top-margin={noRedCards}>
 		{#each results?.red.violations as violation}
 			<img src={violationProvisioning(Alliance.RED, violation)} />
+		{/each}
+	</div>
+
+	<div class="violations-group" class:remove-top-margin={noBlueCards}>
+		{#each results?.blue.violations as violation}
+			<img src={violationProvisioning(Alliance.BLUE, violation)} />
 		{/each}
 	</div>
 </div>

@@ -2,7 +2,7 @@
 
 <script lang="ts">
 	import { banners, icons } from './assets';
-	import { type Scores, Base } from './types';
+	import type { Scores } from './types';
 
 	export let results: Scores | null;
 
@@ -24,134 +24,110 @@
 
 	<div class="summary">
 		<div class="rp-group">
-			<img src={blueTotal >= redTotal ? rp.win : rp.winShaded} />
-			<img src={blueTotal > redTotal ? rp.win : rp.winShaded} />
-			<img src={blueTotal > redTotal ? rp.win : rp.winShaded} />
-			<img src={results?.blue.movementRP ? rp.blueMovement : rp.blueMovementShaded} />
-			<img src={results?.blue.goalRP ? rp.blueGoal : rp.blueGoalShaded} />
-			<img src={results?.blue.patternRP ? rp.bluePattern : rp.bluePatternShaded} />
+			<img src={redTotal >= blueTotal ? rp.win : rp.winShaded} />
+			<img src={redTotal > blueTotal ? rp.win : rp.winShaded} />
+			<img src={redTotal > blueTotal ? rp.win : rp.winShaded} />
+			<img src={results?.red.swarmRP ? rp.redSwarm : rp.redSwarmShaded} />
+			<img src={results?.red.pollinator1RP ? rp.pollinator1 : rp.pollinator1Shaded} />
+			<img src={results?.red.pollinator2RP ? rp.pollinator2 : rp.pollinator2Shaded} />
 		</div>
 
 		<div class="center-group">
 			<div class="final-scores">
-				<h1>{blueTotal}</h1>
 				<h1>{redTotal}</h1>
+				<h1>{blueTotal}</h1>
 			</div>
 
 			<div class="fouls-group">
-				<div class="blue alliance-fouls-details">
-					<h4>{results?.blue.minorFouls}</h4>
-					<h4>{results?.blue.majorFouls}</h4>
-				</div>
-
-				<div class="foul-points">
-					<h4>{results?.red.foulPointsCommitted}</h4>
-					<h4>{results?.blue.foulPointsCommitted}</h4>
-				</div>
-
 				<div class="red alliance-fouls-details">
 					<h4>{results?.red.minorFouls}</h4>
 					<h4>{results?.red.majorFouls}</h4>
+				</div>
+
+				<div class="foul-points">
+					<h4>{results?.blue.foulPointsCommitted}</h4>
+					<h4>{results?.red.foulPointsCommitted}</h4>
+				</div>
+
+				<div class="blue alliance-fouls-details">
+					<h4>{results?.blue.minorFouls}</h4>
+					<h4>{results?.blue.majorFouls}</h4>
 				</div>
 			</div>
 		</div>
 
 		<div class="rp-group">
-			<img src={redTotal > blueTotal ? rp.win : rp.winShaded} />
-			<img src={redTotal > blueTotal ? rp.win : rp.winShaded} />
-			<img src={redTotal >= blueTotal ? rp.win : rp.winShaded} />
-			<img src={results?.red.patternRP ? rp.redPattern : rp.redPatternShaded} />
-			<img src={results?.red.goalRP ? rp.redGoal : rp.redGoalShaded} />
-			<img src={results?.red.movementRP ? rp.redMovement : rp.redMovementShaded} />
+			<img src={blueTotal > redTotal ? rp.win : rp.winShaded} />
+			<img src={blueTotal > redTotal ? rp.win : rp.winShaded} />
+			<img src={blueTotal >= redTotal ? rp.win : rp.winShaded} />
+			<img src={results?.blue.pollinator2RP ? rp.pollinator2 : rp.pollinator2Shaded} />
+			<img src={results?.blue.pollinator1RP ? rp.pollinator1 : rp.pollinator1Shaded} />
+			<img src={results?.blue.swarmRP ? rp.blueSwarm : rp.blueSwarmShaded} />
 		</div>
 	</div>
 
 	<div class="details">
 		<div class="stage-group">
 			<div class="element-group">
-				<h2>{results?.blue.auto.classified}</h2>
-				<h2>{results?.red.auto.classified}</h2>
+				<h2>{results?.red.auto.hiveTips}</h2>
+				<h2>{results?.blue.auto.hiveTips}</h2>
 			</div>
 
 			<div class="element-group">
-				<h2>{results?.blue.auto.motifs}</h2>
-				<h2>{results?.red.auto.motifs}</h2>
-			</div>
+				<div class="alliance-group">
+					<img src={results?.red.auto.robot1Leave ? loc.checkmark : loc.xmark} />
+					<img src={results?.red.auto.robot2Leave ? loc.checkmark : loc.xmark} />
+				</div>
 
-			<div class="element-group">
-				<h2>{results?.blue.auto.overflow}</h2>
-				<h2>{results?.red.auto.overflow}</h2>
-			</div>
-
-			<div class="element-group">
 				<div class="alliance-group">
 					<img src={results?.blue.auto.robot1Leave ? loc.checkmark : loc.xmark} />
 					<img src={results?.blue.auto.robot2Leave ? loc.checkmark : loc.xmark} />
 				</div>
+			</div>
+
+			<div class="element-group">
+				<div class="alliance-group">
+					<img src={results?.red.auto.robot1Park ? loc.park : loc.noPark} />
+					<img src={results?.red.auto.robot2Park ? loc.park : loc.noPark} />
+				</div>
 
 				<div class="alliance-group">
-					<img src={results?.red.auto.robot1Leave ? loc.checkmark : loc.xmark} />
-					<img src={results?.red.auto.robot2Leave ? loc.checkmark : loc.xmark} />
+					<img src={results?.blue.auto.robot1Park ? loc.park : loc.noPark} />
+					<img src={results?.blue.auto.robot2Park ? loc.park : loc.noPark} />
 				</div>
 			</div>
 		</div>
 
 		<div class="stage-group">
 			<div class="element-group">
-				<h2>{results?.blue.teleop.classified}</h2>
-				<h2>{results?.red.teleop.classified}</h2>
+				<h2>{results?.red.teleop.hiveTips}</h2>
+				<h2>{results?.blue.teleop.hiveTips}</h2>
 			</div>
 
 			<div class="element-group">
-				<h2>{results?.blue.teleop.motifs}</h2>
-				<h2>{results?.red.teleop.motifs}</h2>
+				<h2>{results?.red.teleop.flowers}</h2>
+				<h2>{results?.blue.teleop.flowers}</h2>
 			</div>
 
 			<div class="element-group">
-				<h2>{results?.blue.teleop.overflow}</h2>
-				<h2>{results?.red.teleop.overflow}</h2>
+				<h2>{results?.red.teleop.cell}</h2>
+				<h2>{results?.blue.teleop.cell}</h2>
 			</div>
 
 			<div class="element-group">
-				<h2>{results?.blue.teleop.depot}</h2>
-				<h2>{results?.red.teleop.depot}</h2>
+				<h2>{results?.red.teleop.garden}</h2>
+				<h2>{results?.blue.teleop.garden}</h2>
 			</div>
 
 			<div class="element-group">
 				<div class="alliance-group">
-					{#if results?.blue?.teleop?.robot1Base === Base.PARTIAL}
-						<img src={loc.partialPark} />
-					{:else if results?.blue?.teleop?.robot1Base === Base.FULL}
-						<img src={loc.fullPark} />
-					{:else}
-						<img src={loc.noPark} />
-					{/if}
-
-					{#if results?.blue?.teleop?.robot2Base === Base.PARTIAL}
-						<img src={loc.partialPark} />
-					{:else if results?.blue?.teleop?.robot2Base === Base.FULL}
-						<img src={loc.fullPark} />
-					{:else}
-						<img src={loc.noPark} />
-					{/if}
+					<img src={results?.red.teleop.robot1Park ? loc.park : loc.noPark} />
+					<img src={results?.red.teleop.robot2Park ? loc.park : loc.noPark} />
 				</div>
 
 				<div class="alliance-group">
-					{#if results?.red?.teleop?.robot1Base === Base.PARTIAL}
-						<img src={loc.partialPark} />
-					{:else if results?.red?.teleop?.robot1Base === Base.FULL}
-						<img src={loc.fullPark} />
-					{:else}
-						<img src={loc.noPark} />
-					{/if}
-
-					{#if results?.red?.teleop?.robot2Base === Base.PARTIAL}
-						<img src={loc.partialPark} />
-					{:else if results?.red?.teleop?.robot2Base === Base.FULL}
-						<img src={loc.fullPark} />
-					{:else}
-						<img src={loc.noPark} />
-					{/if}
+					<img src={results?.blue.teleop.robot1Park ? loc.park : loc.noPark} />
+					<img src={results?.blue.teleop.robot2Park ? loc.park : loc.noPark} />
 				</div>
 			</div>
 		</div>
@@ -240,11 +216,11 @@
 					.alliance-fouls-details {
 						gap: 16px;
 
-						&.blue h4 {
+						&.red h4 {
 							margin-left: 48px;
 						}
 
-						&.red h4 {
+						&.blue h4 {
 							margin-right: 48px;
 						}
 

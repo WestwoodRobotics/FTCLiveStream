@@ -12,13 +12,13 @@
 <!-- svelte-ignore a11y_missing_attribute -->
 <div id="match-base-auto-leave-element">
 	<div class="leave-group">
-		<img src={scores?.blue.auto.robot1Leave ? loc.checkmark : loc.xmarkShaded} />
-		<img src={scores?.blue.auto.robot2Leave ? loc.checkmark : loc.xmarkShaded} />
+		<img src={scores?.red.auto.robot1Leave ? loc.checkmark : loc.xmarkShaded} />
+		<img src={scores?.red.auto.robot2Leave ? loc.checkmark : loc.xmarkShaded} />
 	</div>
 
 	<div class="leave-group">
-		<img src={scores?.red.auto.robot1Leave ? loc.checkmark : loc.xmarkShaded} />
-		<img src={scores?.red.auto.robot2Leave ? loc.checkmark : loc.xmarkShaded} />
+		<img src={scores?.blue.auto.robot1Leave ? loc.checkmark : loc.xmarkShaded} />
+		<img src={scores?.blue.auto.robot2Leave ? loc.checkmark : loc.xmarkShaded} />
 	</div>
 </div>
 

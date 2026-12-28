@@ -91,14 +91,14 @@
 		.alliance {
 			position: absolute;
 			left: 48px;
-			width: 1712px;
+			width: 1598px;
 			height: 192px;
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
 
 			.team {
-				width: 820px;
+				width: 763px;
 				display: flex;
 				align-items: center;
 				gap: 24px;
@@ -111,7 +111,7 @@
 				}
 
 				.text {
-					width: 732px;
+					width: 675px;
 					display: flex;
 					align-items: center;
 					gap: 24px;
@@ -122,7 +122,7 @@
 					}
 
 					.details {
-						max-width: 532px;
+						max-width: 475px;
 						display: flex;
 						flex-direction: column;
 						gap: 8px;

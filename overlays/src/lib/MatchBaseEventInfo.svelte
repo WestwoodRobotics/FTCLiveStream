@@ -13,8 +13,8 @@
 <style>
 	#match-base-event-info-element {
 		position: absolute;
-		left: 472px;
-		width: 3052px;
+		left: 378px;
+		width: 3030px;
 		height: 160px;
 		display: flex;
 		justify-content: space-between;
