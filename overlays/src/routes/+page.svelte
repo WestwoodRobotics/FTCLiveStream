@@ -17,6 +17,7 @@
 	} from '$lib/types';
 	import { layers, audios, videos } from '$lib/assets';
 	import { BannerState, MatchState, ResultsState, State } from '$lib/states';
+	import type { DemoMessage } from '$lib/demo/messages';
 
 	import '$lib/PositionBlock.svelte';
 	import MatchStateBaseBanners from '$lib/MatchStateBaseBanners.svelte';
@@ -34,6 +35,10 @@
 	import AllianceSelectionBanner from '$lib/AllianceSelectionBanner.svelte';
 	import AwardsBanner from '$lib/AwardsBanner.svelte';
 	import AdvancementsBanner from '$lib/AdvancementsBanner.svelte';
+
+	// `bun run demo`: messages come from the dashboard instead of FTC Live
+	const demo = import.meta.env.MODE === 'demo';
+	let demoIndex = 0;
 
 	let matchStartAudio: HTMLAudioElement;
 	let autoEndAudio: HTMLAudioElement;
@@ -125,6 +130,13 @@
 		eventRegion = params.get('region') || '???';
 		eventLevel = params.get('level') || '???';
 
+		if (demo) {
+			eventRegion = params.get('region') || 'Demo Region';
+			eventLevel = params.get('level') || 'Demo Event';
+			grace = false;
+			return;
+		}
+
 		if (!unsafeHost) {
 			alert('FTCLive WebSocket host not provided. Please provide a "host" query parameter.');
 			return;
@@ -144,6 +156,24 @@
 		wsConnect(`ws://${host}/stream/display/command/?code=${eventCode}`);
 	});
 
+	function demoUpdate(messages: DemoMessage[]) {
+		for (const { type, params, ago = 0 } of messages) {
+			const data = JSON.stringify({ type, params, index: ++demoIndex, ts: ts() - ago });
+			messageHandler({ data } as MessageEvent);
+		}
+	}
+
+	function demoShow(messages: DemoMessage[]) {
+		// Unlike a real event, the demo can leave a match or win video halfway through
+		clearInterval(interval);
+		timeouts.forEach((timeout) => clearTimeout(timeout));
+		timeouts = [];
+		document.querySelectorAll('video').forEach((video) => video.pause());
+		displayResultsVideo = DisplayResultsVideo.NONE;
+		results = null;
+		demoUpdate(messages);
+	}
+
 	function wsConnect(url: string) {
 		ws = new WebSocket(url);
 
@@ -151,11 +181,17 @@
 			grace = true;
 			setTimeout(() => {
 				grace = false;
-				processMessage(latestAdvancementMessage);
-				processMessage(latestAwardMessage);
-				processMessage(latestAllianceSelectionMessage);
-				processMessage(latestScoresResultsMessage);
-				processMessage(latestInfoMessage);
+				// Oldest first, because processMessage skips anything older than the last one it handled
+				[
+					latestAdvancementMessage,
+					latestAwardMessage,
+					latestAllianceSelectionMessage,
+					latestScoresResultsMessage,
+					latestInfoMessage
+				]
+					.filter(Boolean)
+					.sort((a, b) => a.index - b.index)
+					.forEach(processMessage);
 			}, 100);
 
 			ws.send(`TIMESYNC:{"jsonrpc":"2.0","id":${timeSyncId},"method":"timesync"}`);
@@ -325,13 +361,14 @@
 						video.play();
 					}
 
-					setTimeout(() => {
+					const resultsTimeout = setTimeout(() => {
 						state = State.RESULTS;
 						resultsState = ResultsState.BASE;
 						displayResultsVideo = DisplayResultsVideo.NONE;
 						resultsAudio.currentTime = 0;
 						resultsAudio.play();
 					}, 7026);
+					timeouts.push(resultsTimeout);
 				} else {
 					state = State.RESULTS;
 					resultsState = ResultsState.BASE;
@@ -652,13 +689,21 @@
 			></video>
 		</div>
 
-		<iframe
-			src="http://{host}/event/{eventCode}/display/?type=pit"
-			frameborder="0"
-			class:hidden={!showPitDisplay}
-		></iframe>
+		{#if !demo}
+			<iframe
+				src="http://{host}/event/{eventCode}/display/?type=pit"
+				frameborder="0"
+				class:hidden={!showPitDisplay}
+			></iframe>
+		{/if}
 	</div>
 </div>
+
+{#if demo}
+	{#await import('$lib/demo/DemoDashboard.svelte') then { default: DemoDashboard }}
+		<DemoDashboard show={demoShow} update={demoUpdate} />
+	{/await}
+{/if}
 
 <style>
 	#frame {

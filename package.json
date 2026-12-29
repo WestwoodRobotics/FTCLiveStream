@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "setup": "./setup-mac.sh",
-    "start": "./competition.sh"
+    "start": "./competition.sh",
+    "demo": "bun run --cwd overlays demo & bun run --cwd switcher demo & wait"
   },
   "devDependencies": {
     "@types/bun": "latest"

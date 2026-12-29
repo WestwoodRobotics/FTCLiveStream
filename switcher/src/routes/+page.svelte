@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import OBSWebSocket from 'obs-websocket-js';
 
+	// `bun run demo`: colored screens instead of cameras, and no OBS or FTC Live
+	const demo = import.meta.env.MODE === 'demo';
+
 	// config
 	let obsMode: boolean = true;
 	const RESULTS_DELAY_MS = 20_000;
@@ -22,8 +25,8 @@
 
 	// cameras config
 	const CAMERA_COLORS: Record<string, { color: string; label: string }> = {
-		field1: { color: '#e74c3c', label: 'Current Division Field 1' },
-		field2: { color: '#3498db', label: 'Current Division Field 2' }
+		field1: { color: '#e74c3c', label: demo ? 'Screen 1' : 'Current Division Field 1' },
+		field2: { color: '#3498db', label: demo ? 'Screen 2' : 'Current Division Field 2' }
 	};
 
 	// state
@@ -53,7 +56,9 @@
 	function switchTo(targetField: string) {
 		addLog(`switchTo called: target=${targetField}, active=${activeCamera}`);
 
-		obs.call('SetCurrentProgramScene', {sceneName: CAMERA_COLORS[targetField].label});
+		if (!demo) {
+			obs.call('SetCurrentProgramScene', { sceneName: CAMERA_COLORS[targetField].label });
+		}
 
 		if (targetField === activeCamera) {
 			addLog(`Already on ${targetField}, skipping`);
@@ -139,6 +144,11 @@
 		// }
 	}
 
+	function sendDemo(type: string, field: number) {
+		addLog(`Demo: ${type} on field ${field}`);
+		handleWsMessage({ data: JSON.stringify({ type, field }) } as MessageEvent);
+	}
+
 	// get the other field (not currently active)
 	function getOtherField(): string {
 		const fields = Object.keys(CAMERA_COLORS);
@@ -155,7 +165,7 @@
 
 			case 'SHOW_PREVIEW':
 			case 'SHOW_RANDOM':
-				handleSwitchWithDelay(isLive ? field || getOtherField() : getOtherField());
+				handleSwitchWithDelay(isLive || demo ? field || getOtherField() : getOtherField());
 				break;
 
 			case 'SHOW_MATCH':
@@ -166,7 +176,7 @@
 					addLog('Cancelled pending switch');
 				}
 				resultsShownAt = null;
-				switchTo(isLive ? field || getOtherField() : getOtherField());
+				switchTo(isLive || demo ? field || getOtherField() : getOtherField());
 				break;
 
 			default:
@@ -245,19 +255,25 @@
 		CAMERA_COLORS['field1'].label = urlParams.get('field1') ?? CAMERA_COLORS['field1'].label;
 		CAMERA_COLORS['field2'].label = urlParams.get('field2') ?? CAMERA_COLORS['field2'].label;
 
+		if (demo) {
+			field1Url = field2Url = WS_URL = '';
+		}
+
 		obs = new OBSWebSocket();
-		
-		try {
-			const { obsWebSocketVersion, negotiatedRpcVersion } = await obs.connect(
-				OBS_URL,
-				OBS_PASSWORD,
-				{
-					rpcVersion: 1
-				}
-			);
-			console.log(`Connected to server ${obsWebSocketVersion} (using RPC ${negotiatedRpcVersion})`);
-		} catch (error: any) {
-			console.error('Failed to connect', error.code, error.message);
+
+		if (!demo) {
+			try {
+				const { obsWebSocketVersion, negotiatedRpcVersion } = await obs.connect(
+					OBS_URL,
+					OBS_PASSWORD,
+					{
+						rpcVersion: 1
+					}
+				);
+				console.log(`Connected to server ${obsWebSocketVersion} (using RPC ${negotiatedRpcVersion})`);
+			} catch (error: any) {
+				console.error('Failed to connect', error.code, error.message);
+			}
 		}
 
 		// init cameras after a short delay to ensure refs are bound
@@ -271,7 +287,8 @@
 
 		// keyboard shortcut to toggle panel
 		function handleKeydown(e: KeyboardEvent) {
-			if (e.key === '.') {
+			const typing = e.target instanceof HTMLInputElement;
+			if (e.key === '.' && !typing) {
 				e.preventDefault();
 				showPanel = !showPanel;
 			}
@@ -342,39 +359,50 @@
 </div>
 
 {#if showPanel}
-	<div class="control-panel">
-		<b>Camera Switcher</b> <small style="color: #888">(Tab to hide)</small>
-		<hr />
-		<div>
-			<label
-				>Field 1 URL:<br />
-				<input type="text" bind:value={field1Url} placeholder="https://..." style="width: 250px" />
-			</label>
+	<div class="panels">
+		<div class="control-panel">
+			<b>Camera Switcher</b> <small style="color: #888">(press . to hide)</small>
+			<hr />
+			<div>
+				<label
+					>Field 1 URL:<br />
+					<input type="text" bind:value={field1Url} placeholder="https://..." style="width: 250px" />
+				</label>
+			</div>
+			<div>
+				<label
+					>Field 2 URL:<br />
+					<input type="text" bind:value={field2Url} placeholder="https://..." style="width: 250px" />
+				</label>
+			</div>
+			<div style="margin-top: 5px; color: {isLive ? 'green' : 'gray'}">
+				{isLive ? '● Live mode' : '○ Test mode (add URLs to go live)'}
+			</div>
+			<hr />
+			<div>
+				Active: {activeCamera} | Timer: {timerDisplay > 0 ? `${timerDisplay}s` : 'Off'}
+			</div>
+			<hr />
+			<div>
+				<button onclick={() => sendMessage('SHOW_RESULTS')}>SHOW_RESULTS</button>
+				<button onclick={() => sendMessage('SHOW_PREVIEW')}>SHOW_PREVIEW</button>
+				<button onclick={() => sendMessage('SHOW_RANDOM')}>SHOW_RANDOM</button>
+				<button onclick={() => sendMessage('SHOW_MATCH')}>SHOW_MATCH</button>
+				<button onclick={() => sendMessage('START_MATCH')}>START_MATCH</button>
+			</div>
+			<hr />
+			<div>Log:</div>
+			<pre class="log-box">{logs.join('\n')}</pre>
 		</div>
-		<div>
-			<label
-				>Field 2 URL:<br />
-				<input type="text" bind:value={field2Url} placeholder="https://..." style="width: 250px" />
-			</label>
-		</div>
-		<div style="margin-top: 5px; color: {isLive ? 'green' : 'gray'}">
-			{isLive ? '● Live mode' : '○ Test mode (add URLs to go live)'}
-		</div>
-		<hr />
-		<div>
-			Active: {activeCamera} | Timer: {timerDisplay > 0 ? `${timerDisplay}s` : 'Off'}
-		</div>
-		<hr />
-		<div>
-			<button onclick={() => sendMessage('SHOW_RESULTS')}>SHOW_RESULTS</button>
-			<button onclick={() => sendMessage('SHOW_PREVIEW')}>SHOW_PREVIEW</button>
-			<button onclick={() => sendMessage('SHOW_RANDOM')}>SHOW_RANDOM</button>
-			<button onclick={() => sendMessage('SHOW_MATCH')}>SHOW_MATCH</button>
-			<button onclick={() => sendMessage('START_MATCH')}>START_MATCH</button>
-		</div>
-		<hr />
-		<div>Log:</div>
-		<pre class="log-box">{logs.join('\n')}</pre>
+
+		{#if demo}
+			{#await import('$lib/DemoPanel.svelte') then { default: DemoPanel }}
+				<DemoPanel
+					screens={Object.values(CAMERA_COLORS).map((camera) => camera.label)}
+					send={sendDemo}
+				/>
+			{/await}
+		{/if}
 	</div>
 {/if}
 
@@ -416,17 +444,25 @@
 		text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 	}
 
-	.control-panel {
+	.panels {
 		position: fixed;
 		top: 10px;
 		right: 10px;
-		background: white;
-		border: 1px solid #ccc;
-		padding: 10px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		max-width: 342px;
+		max-height: calc(100vh - 20px);
+		overflow-y: auto;
 		font-family: sans-serif;
 		font-size: 12px;
 		z-index: 9999;
-		max-width: 320px;
+	}
+
+	.control-panel {
+		background: white;
+		border: 1px solid #ccc;
+		padding: 10px;
 	}
 
 	.control-panel button {

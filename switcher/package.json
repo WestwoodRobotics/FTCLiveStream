@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev --port 17113 --host",
+		"demo": "vite dev --mode demo --port 17114 --strictPort --open",
 		"build": "vite build",
 		"preview": "vite preview --port 17113 --host",
 		"prepare": "svelte-kit sync || echo ''",
